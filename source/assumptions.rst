@@ -293,8 +293,8 @@ constructed these concepts ourselves.
    that's a subtlety we can gloss over given the introductory nature of this
    course.
 
-A simple example to start with
-------------------------------
+Understanding contracts through construction
+--------------------------------------------
 
 Let's take a function that ought to be familiar by now -- calculating the squared distance
 of a 2D point from the origin using Pythagorus' theorem.
@@ -498,8 +498,9 @@ with the result of our abstraction step -
 How do we **read** this? If `condition1` and `condition2` are "guards", then this 
 `lambda` takes two such guards and produces a combined guard that ensures both
 the guards' conditions are met -- i.e. that both `condition1` **and** `condition2` are met.
-And since it independent of the specific guards and of the specific value, it is a
-reusable piece of construction we might call `and-guard` (for now).
+And since it is independent of the specific guards and of the specific value, it is a
+reusable piece of construction we might call `and-guard` (for now), taking our cue from
+"`condition1` **and** `condition2`".
 
 .. code:: racket
 
@@ -512,20 +513,26 @@ So now we can rewrite our original `distance-2d` definition's constraints can be
 
 .. code:: racket
 
-   (lambda (calculation x y)
-      ; Pre-conditions
-      (must-be-real x)
-      (must-be-real y)
-      ; Calculation
-      (define result (calculation x y))
-      ; Post-condition
-      ((and-guard must-be-real must-be-positive) result)
-      result)
+   (lambda (calculation)
+      (lambda (x y)
+         ; Pre-conditions
+         (must-be-real x)
+         (must-be-real y)
+         ; Calculation
+         (define result (calculation x y))
+         ; Post-condition
+         ((and-guard must-be-real must-be-positive) result)
+         result))
 
-Since this procedure defines the conditions that `x` and `y` must satisfy
-for `calculation` to be meaningful, and the makes explicit what the calculation
-is expected to guarantee when its arguments' conditions are met, we call this
-a "contract" for `distance-2d`.
+How do we **read** this construct? Its argument is expected to be a plain (i.e.
+unguarded) "calculation" to be performed, and its turns this calculation into a
+guarded version which takes the same number of arguments and produces the same
+result as the calculation, but adds guards for the arguments and the result
+along the way! This is, in essence, a "function contract" and in this case,
+this is the contract for the distance calculation.
+
+Racket's contract words
+-----------------------
 
 The `racket/contract` package provides convenient words to express such a contract of an
 abstraction like `distance-2d`. Using this, the contract for the calculation can be expressed
@@ -587,7 +594,7 @@ applicable ... just using beta abstraction!
 A few more useful contracts
 ---------------------------
 
-We define `must-be-positive` like this --
+We defined `must-be-positive` like this --
 
 .. code:: racket
 
@@ -604,16 +611,20 @@ more general idea -
       (when (< val minimum)
          (error "Expected to be at least the given minimum.")))
 
-Racket provides `(>=/c minimum)` to express the same idea.
+This is basically what racket provides as `(>=/c minimum)` to express the same
+idea.
 
 .. code:: racket
 
    (define must-be-positive (>=/c 0.0))
 
 You can refer to the documentation of the `racket/contract` package for more
-useful contract constructors. Note that Racket's package is more sophisticated
-than what we described here and also provides mechanisms to customize the
-error message that gets displayed when a contract failure occurs. After all,
-without an appropriate error message, just knowing that "something was expected
-to be a real value" would be nearly useless to a programmer. So Racket's
-contract package goes some more distance to be helpful.
+useful contract constructors, but the essence of what you need to know is
+covered above.
+
+.. note:: Racket's package is more sophisticated than what we described here
+   and also provides mechanisms to customize the error message that gets
+   displayed when a contract failure occurs. After all, without an appropriate
+   error message, just knowing that "something was expected to be a real value"
+   would be nearly useless to a programmer. So Racket's contract package goes
+   some more distance to be helpful.
