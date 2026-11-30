@@ -579,6 +579,57 @@ would be nearly useless to a programmer. So Racket’s contract package goes
 some more distance to be helpful.</p>
 </div>
 </section>
+<section id="where-should-you-place-contracts">
+<h2><strong>Where</strong> should you place contracts?<a class="headerlink" href="#where-should-you-place-contracts" title="Link to this heading">¶</a></h2>
+<p>Now that you know how to define contracts, what are all the entities for which you
+should define contracts?</p>
+<p>One possible answer to this question is “every abstraction” and that would not be
+incorrect, since all real abstractions have limited applicability and it is useful
+to capture their limitations in contracts.</p>
+<p>So let’s ask a different question - <strong>where</strong> are contracts most useful to place?</p>
+<p>This has an interesting answer – wherever a contract violation is likely to help
+us figure out the source of an error in our code that uses an abstraction.</p>
+<p>When something goes wrong, we need to know which abstraction had its contract
+violated. An abstraction we’re using likely belongs to a “module” (usually just
+a plain .rkt file) in a “package”. How did we come to learn about the
+abstraction? We probably read the documentation that came along with the
+package. And what abstractions would a package bother to document? Would it
+bother to document an internal utility definition needed only within a module?
+Likely not. Therefore it is most useful for a module to declare contracts on
+the abstractions it makes visible to external module users (i.e. programmers).
+For the module’s own authors, having contracts on the internal definitions
+is useful to debug their own code, but since someone using a module is not
+going to be looking into these internal definitions, those contracts are not
+so useful to them.</p>
+<p>So from the perspective of someone else who’s likely to be using your code, you
+must <em>definitely</em> declare contracts for the abstractions “provided” by your
+modules as it will help those using your modules to learn about the constraints
+under which your abstractions apply and to debug their assumptions when they
+happen to be incorrectly assumed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The words provided by a module constitutes the “module boundary”
+where code outside the module interacts with code inside the module.
+We therefore say “declare contracts at module boundaries” to imply
+that contracts are expected by programmers on words provided by
+modules to the external world.</p>
+</div>
+<p>Should you also declare contracts on module-internal definitions – i.e. the
+definitions that are visible to and used only by your module code? In general,
+for a well constructed module, if the contracts at its boundaries hold, then
+all the constraints under which its internal definitions operate are expected
+to be dealt with explicitly <strong>without</strong> any contract failures!!</p>
+<p>To understand why we would say that, imagine someone using your code
+gets an error message by Racket saying –</p>
+<p>where none of those words occur anywhere in the documentation. This won’t make
+any sense to the module’s user and won’t help them figure out where their
+problem is. Moreover, it really points to a problem <strong>within</strong> the module –
+i.e. a bug in the module because once the contracts at the module boundary are
+met, the programmer won’t expect any further violations within the module
+because they have no handle over that.</p>
+<p>So if at all you do place contracts on internal definitions within a module,
+they <strong>MUST NEVER FAIL</strong>!</p>
+</section>
 </section>
 
 
@@ -625,6 +676,7 @@ some more distance to be helpful.</p>
 <li class="toctree-l2"><a class="reference internal" href="#racket-s-contract-words">Racket’s contract words</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kinds-of-contracts">Kinds of contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#a-few-more-useful-contracts">A few more useful contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-should-you-place-contracts"><strong>Where</strong> should you place contracts?</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="parsing2.html">More parsing</a></li>
