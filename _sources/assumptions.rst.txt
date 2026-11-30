@@ -251,7 +251,7 @@ We can define this using contracts like this --
 
 .. code:: racket
 
-   (require racket/contracts)
+   (require racket/contract)
 
    (define/contract (play-number-guessing-game max-number)
       (-> (and/c integer? (>/c 1)) void?)

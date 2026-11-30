@@ -254,7 +254,7 @@ procedure like this –</p>
 </pre></div>
 </div>
 <p>We can define this using contracts like this –</p>
-<div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">require</span><span class="w"> </span><span class="n">racket/contracts</span><span class="p">)</span>
+<div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">require</span><span class="w"> </span><span class="n">racket/contract</span><span class="p">)</span>
 
 <span class="p">(</span><span class="k">define/contract</span><span class="w"> </span><span class="p">(</span><span class="n">play-number-guessing-game</span><span class="w"> </span><span class="n">max-number</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="k">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="nb">and/c</span><span class="w"> </span><span class="nb">integer?</span><span class="w"> </span><span class="p">(</span><span class="nb">&gt;/c</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="nb">void?</span><span class="p">)</span>
