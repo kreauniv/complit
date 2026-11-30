@@ -422,7 +422,7 @@ lambda for clarity --
          (define result (calculation x y))
          (must-be-real result)
          (must-be-positive result)
-         result))
+         result)
 
 But we now see that this doesn't stand alone and depends on what `x` and `y`
 mean. So we can further turn them into argument as well.
