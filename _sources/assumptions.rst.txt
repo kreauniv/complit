@@ -358,7 +358,7 @@ to help make that clear --
       (when (not (real? val))
          (error "Expected a real value.")))
 
-   (define (must-be-positive val)
+   (define (must-be-non-negative val)
       (when (< val 0.0)
          (error "Expected a positive value.")))
 
@@ -367,7 +367,7 @@ to help make that clear --
       (must-be-real y)
       (define result (sqrt (+ (* x x) (* y y))))
       (must-be-real result)
-      (must-be-positive result)
+      (must-be-non-negative result)
       result)
 
 The ``(must-be-real x)`` and such expressions do not clearly contribute to computing the
@@ -388,7 +388,7 @@ Now let's perform a "beta abstraction" (a.k.a. :doc:`generalizations`) step on t
       (must-be-real y)
       (define result ((lambda (xa ya) (sqrt (+ (* xa xa) (* ya ya)))) x y))
       (must-be-real result)
-      (must-be-positive result)
+      (must-be-non-negative result)
       result)
 
 Now notice that the ``(lambda ...)`` sub-expression is completely independent of the context
@@ -404,7 +404,7 @@ sub-expression.
          (must-be-real y)
          (define result (calculation x y))
          (must-be-real result)
-         (must-be-positive result)
+         (must-be-non-negative result)
          result)
       (lambda (xa ya) (sqrt (+ (* xa xa) (* ya ya))))))
 
@@ -421,7 +421,7 @@ lambda for clarity --
          (must-be-real y)
          (define result (calculation x y))
          (must-be-real result)
-         (must-be-positive result)
+         (must-be-non-negative result)
          result)
 
 But we now see that this doesn't stand alone and depends on what ``x`` and ``y``
@@ -434,17 +434,17 @@ mean. So we can further turn them into argument as well.
       (must-be-real y)
       (define result (calculation x y))
       (must-be-real result)
-      (must-be-positive result)
+      (must-be-non-negative result)
       result)
 
-We also see that the ``(must-be-real result)`` and ``(must-be-positive result)``
+We also see that the ``(must-be-real result)`` and ``(must-be-non-negative result)``
 are both making "assertions" about a single value. Our starting point is the
 sub-expression below --
 
 .. code:: racket
 
    (must-be-real result)
-   (must-be-positive result)
+   (must-be-non-negative result)
 
 Abstracting over the common ``result`` gets us --
 
@@ -452,7 +452,7 @@ Abstracting over the common ``result`` gets us --
 
    ((lambda (val)
       (must-be-real val)
-      (must-be-positive val))
+      (must-be-non-negative val))
     result)
 
 Now the ``(lambda ...)`` there is independent of ``result``. So let's write down
@@ -462,7 +462,7 @@ just the abstract part for clarity --
 
    (lambda (val)
       (must-be-real val)
-      (must-be-positive val))
+      (must-be-non-negative val))
 
 The meaning of this abstraction is clear enough that we can name it quite easily --
 
@@ -471,9 +471,9 @@ The meaning of this abstraction is clear enough that we can name it quite easily
    (define must-be-real-and-positive
       (lambda (val)
          (must-be-real val)
-         (must-be-positive val)))
+         (must-be-non-negative val)))
 
-If we then abstract over ``must-be-real`` and ``must-be-positive``, we get -
+If we then abstract over ``must-be-real`` and ``must-be-non-negative``, we get -
 
 .. code:: racket
 
@@ -483,7 +483,7 @@ If we then abstract over ``must-be-real`` and ``must-be-positive``, we get -
              (condition1 val)
              (condition2 val)))
        must-be-real
-       must-be-positive))
+       must-be-non-negative))
 
 Now let's focus on the outer ``(lambda ...)`` expression just like we did with earlier
 with the result of our abstraction step -
@@ -521,7 +521,7 @@ So now we can rewrite our original ``distance-2d`` definition's constraints can 
          ; Calculation
          (define result (calculation x y))
          ; Post-condition
-         ((and-guard must-be-real must-be-positive) result)
+         ((and-guard must-be-real must-be-non-negative) result)
          result))
 
 How do we **read** this construct? Its argument is expected to be a plain (i.e.
@@ -563,7 +563,7 @@ of the computation is expected to satisfy.
        real? ; Says second argument `y` must be a real number.
              ; This is our `guard2`.
        (and/c real? positive?) ; Says the result must be both real and positive. 
-                               ; This is our `(and-guard must-be-real must-be-positive)`
+                               ; This is our `(and-guard must-be-real must-be-non-negative)`
    )
 
 Kinds of contracts
@@ -594,29 +594,39 @@ applicable ... just using beta abstraction!
 A few more useful contracts
 ---------------------------
 
-We defined `must-be-positive` like this --
+We defined ``must-be-non-negative`` like this --
 
 .. code:: racket
 
-   (define (must-be-positive val)
-      (when (< val 0.0)
-         (error "Expected a positive value.")))
+   (define must-be-non-negative
+      (lambda (val)
+         (when (< val 0.0)
+            (error "Expected a positive value."))))
 
 The `0.0` in there is awfully specific. If we abstract over it, we get the
 more general idea -
 
 .. code:: racket
 
-   (define (must-be-at-least val minimum)
-      (when (< val minimum)
-         (error "Expected to be at least the given minimum.")))
+   (define (must-be-at-least minimum)
+      (lambda (val)
+         (when (< val minimum)
+            (error "Expected to be at least the given minimum."))))
+
+   (define must-be-non-negative (must-be-at-least 0.0))
+
+.. admonition:: **Task**
+
+   Work out the details of the beta-abstraction steps necessary to lift
+   the ``minimum`` argument out like that and convince yourself that the
+   manipulation we did there is indeed just beta abstraction.
 
 This is basically what racket provides as ``(>=/c minimum)`` to express the same
 idea.
 
 .. code:: racket
 
-   (define must-be-positive (>=/c 0.0))
+   (define must-be-non-negative (>=/c 0.0))
 
 ``racket/contract`` similarly 
 You can refer to the documentation of the `racket/contract` package for more

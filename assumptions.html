@@ -336,7 +336,7 @@ to help make that clear –</p>
 <span class="w">   </span><span class="p">(</span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="nb">not</span><span class="w"> </span><span class="p">(</span><span class="nb">real?</span><span class="w"> </span><span class="n">val</span><span class="p">))</span>
 <span class="w">      </span><span class="p">(</span><span class="nb">error</span><span class="w"> </span><span class="s2">&quot;Expected a real value.&quot;</span><span class="p">)))</span>
 
-<span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
+<span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">must-be-non-negative</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="nb">&lt;</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span>
 <span class="w">      </span><span class="p">(</span><span class="nb">error</span><span class="w"> </span><span class="s2">&quot;Expected a positive value.&quot;</span><span class="p">)))</span>
 
@@ -345,7 +345,7 @@ to help make that clear –</p>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">(</span><span class="nb">sqrt</span><span class="w"> </span><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="p">(</span><span class="nb">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">*</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">y</span><span class="p">))))</span>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
-<span class="w">   </span><span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
+<span class="w">   </span><span class="p">(</span><span class="n">must-be-non-negative</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
 <span class="w">   </span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -363,7 +363,7 @@ for now.</p>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">((</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">xa</span><span class="w"> </span><span class="n">ya</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">sqrt</span><span class="w"> </span><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="p">(</span><span class="nb">*</span><span class="w"> </span><span class="n">xa</span><span class="w"> </span><span class="n">xa</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">*</span><span class="w"> </span><span class="n">ya</span><span class="w"> </span><span class="n">ya</span><span class="p">))))</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">))</span>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
-<span class="w">   </span><span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
+<span class="w">   </span><span class="p">(</span><span class="n">must-be-non-negative</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
 <span class="w">   </span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -377,7 +377,7 @@ sub-expression.</p>
 <span class="w">      </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
 <span class="w">      </span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">(</span><span class="n">calculation</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">))</span>
 <span class="w">      </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
-<span class="w">      </span><span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
+<span class="w">      </span><span class="p">(</span><span class="n">must-be-non-negative</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
 <span class="w">      </span><span class="n">result</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">xa</span><span class="w"> </span><span class="n">ya</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">sqrt</span><span class="w"> </span><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="p">(</span><span class="nb">*</span><span class="w"> </span><span class="n">xa</span><span class="w"> </span><span class="n">xa</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">*</span><span class="w"> </span><span class="n">ya</span><span class="w"> </span><span class="n">ya</span><span class="p">))))))</span>
 </pre></div>
@@ -391,7 +391,7 @@ lambda for clarity –</p>
 <span class="w">      </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
 <span class="w">      </span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">(</span><span class="n">calculation</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">))</span>
 <span class="w">      </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
-<span class="w">      </span><span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
+<span class="w">      </span><span class="p">(</span><span class="n">must-be-non-negative</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
 <span class="w">      </span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -402,21 +402,21 @@ mean. So we can further turn them into argument as well.</p>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">(</span><span class="n">calculation</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">))</span>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
-<span class="w">   </span><span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
+<span class="w">   </span><span class="p">(</span><span class="n">must-be-non-negative</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
 <span class="w">   </span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>We also see that the <code class="docutils literal notranslate"><span class="pre">(must-be-real</span> <span class="pre">result)</span></code> and <code class="docutils literal notranslate"><span class="pre">(must-be-positive</span> <span class="pre">result)</span></code>
+<p>We also see that the <code class="docutils literal notranslate"><span class="pre">(must-be-real</span> <span class="pre">result)</span></code> and <code class="docutils literal notranslate"><span class="pre">(must-be-non-negative</span> <span class="pre">result)</span></code>
 are both making “assertions” about a single value. Our starting point is the
 sub-expression below –</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
-<span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
+<span class="p">(</span><span class="n">must-be-non-negative</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Abstracting over the common <code class="docutils literal notranslate"><span class="pre">result</span></code> gets us –</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">((</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
-<span class="w">   </span><span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">val</span><span class="p">))</span>
+<span class="w">   </span><span class="p">(</span><span class="n">must-be-non-negative</span><span class="w"> </span><span class="n">val</span><span class="p">))</span>
 <span class="w"> </span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -424,24 +424,24 @@ sub-expression below –</p>
 just the abstract part for clarity –</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
-<span class="w">   </span><span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">val</span><span class="p">))</span>
+<span class="w">   </span><span class="p">(</span><span class="n">must-be-non-negative</span><span class="w"> </span><span class="n">val</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>The meaning of this abstraction is clear enough that we can name it quite easily –</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">must-be-real-and-positive</span>
 <span class="w">   </span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 <span class="w">      </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
-<span class="w">      </span><span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">val</span><span class="p">)))</span>
+<span class="w">      </span><span class="p">(</span><span class="n">must-be-non-negative</span><span class="w"> </span><span class="n">val</span><span class="p">)))</span>
 </pre></div>
 </div>
-<p>If we then abstract over <code class="docutils literal notranslate"><span class="pre">must-be-real</span></code> and <code class="docutils literal notranslate"><span class="pre">must-be-positive</span></code>, we get -</p>
+<p>If we then abstract over <code class="docutils literal notranslate"><span class="pre">must-be-real</span></code> and <code class="docutils literal notranslate"><span class="pre">must-be-non-negative</span></code>, we get -</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">must-be-real-and-positive</span>
 <span class="w">   </span><span class="p">((</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">condition1</span><span class="w"> </span><span class="n">condition2</span><span class="p">)</span>
 <span class="w">       </span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 <span class="w">          </span><span class="p">(</span><span class="n">condition1</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
 <span class="w">          </span><span class="p">(</span><span class="n">condition2</span><span class="w"> </span><span class="n">val</span><span class="p">)))</span>
 <span class="w">    </span><span class="n">must-be-real</span>
-<span class="w">    </span><span class="n">must-be-positive</span><span class="p">))</span>
+<span class="w">    </span><span class="n">must-be-non-negative</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>Now let’s focus on the outer <code class="docutils literal notranslate"><span class="pre">(lambda</span> <span class="pre">...)</span></code> expression just like we did with earlier
@@ -473,7 +473,7 @@ reusable piece of construction we might call <code class="docutils literal notra
 <span class="w">      </span><span class="c1">; Calculation</span>
 <span class="w">      </span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">(</span><span class="n">calculation</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">))</span>
 <span class="w">      </span><span class="c1">; Post-condition</span>
-<span class="w">      </span><span class="p">((</span><span class="n">and-guard</span><span class="w"> </span><span class="n">must-be-real</span><span class="w"> </span><span class="n">must-be-positive</span><span class="p">)</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
+<span class="w">      </span><span class="p">((</span><span class="n">and-guard</span><span class="w"> </span><span class="n">must-be-real</span><span class="w"> </span><span class="n">must-be-non-negative</span><span class="p">)</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
 <span class="w">      </span><span class="n">result</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -509,7 +509,7 @@ of the computation is expected to satisfy.</p>
 <span class="w">    </span><span class="nb">real?</span><span class="w"> </span><span class="c1">; Says second argument `y` must be a real number.</span>
 <span class="w">          </span><span class="c1">; This is our `guard2`.</span>
 <span class="w">    </span><span class="p">(</span><span class="nb">and/c</span><span class="w"> </span><span class="nb">real?</span><span class="w"> </span><span class="nb">positive?</span><span class="p">)</span><span class="w"> </span><span class="c1">; Says the result must be both real and positive.</span>
-<span class="w">                            </span><span class="c1">; This is our `(and-guard must-be-real must-be-positive)`</span>
+<span class="w">                            </span><span class="c1">; This is our `(and-guard must-be-real must-be-non-negative)`</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -537,22 +537,32 @@ applicable … just using beta abstraction!</p>
 </section>
 <section id="a-few-more-useful-contracts">
 <h2>A few more useful contracts<a class="headerlink" href="#a-few-more-useful-contracts" title="Link to this heading">¶</a></h2>
-<p>We defined <cite>must-be-positive</cite> like this –</p>
-<div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
-<span class="w">   </span><span class="p">(</span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="nb">&lt;</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span>
-<span class="w">      </span><span class="p">(</span><span class="nb">error</span><span class="w"> </span><span class="s2">&quot;Expected a positive value.&quot;</span><span class="p">)))</span>
+<p>We defined <code class="docutils literal notranslate"><span class="pre">must-be-non-negative</span></code> like this –</p>
+<div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">must-be-non-negative</span>
+<span class="w">   </span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+<span class="w">      </span><span class="p">(</span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="nb">&lt;</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span>
+<span class="w">         </span><span class="p">(</span><span class="nb">error</span><span class="w"> </span><span class="s2">&quot;Expected a positive value.&quot;</span><span class="p">))))</span>
 </pre></div>
 </div>
 <p>The <cite>0.0</cite> in there is awfully specific. If we abstract over it, we get the
 more general idea -</p>
-<div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">must-be-at-least</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="n">minimum</span><span class="p">)</span>
-<span class="w">   </span><span class="p">(</span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="nb">&lt;</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="n">minimum</span><span class="p">)</span>
-<span class="w">      </span><span class="p">(</span><span class="nb">error</span><span class="w"> </span><span class="s2">&quot;Expected to be at least the given minimum.&quot;</span><span class="p">)))</span>
+<div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">must-be-at-least</span><span class="w"> </span><span class="n">minimum</span><span class="p">)</span>
+<span class="w">   </span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+<span class="w">      </span><span class="p">(</span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="nb">&lt;</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="n">minimum</span><span class="p">)</span>
+<span class="w">         </span><span class="p">(</span><span class="nb">error</span><span class="w"> </span><span class="s2">&quot;Expected to be at least the given minimum.&quot;</span><span class="p">))))</span>
+
+<span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">must-be-non-negative</span><span class="w"> </span><span class="p">(</span><span class="n">must-be-at-least</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span>
 </pre></div>
+</div>
+<div class="admonition-task admonition">
+<p class="admonition-title"><strong>Task</strong></p>
+<p>Work out the details of the beta-abstraction steps necessary to lift
+the <code class="docutils literal notranslate"><span class="pre">minimum</span></code> argument out like that and convince yourself that the
+manipulation we did there is indeed just beta abstraction.</p>
 </div>
 <p>This is basically what racket provides as <code class="docutils literal notranslate"><span class="pre">(&gt;=/c</span> <span class="pre">minimum)</span></code> to express the same
 idea.</p>
-<div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">must-be-positive</span><span class="w"> </span><span class="p">(</span><span class="nb">&gt;=/c</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span>
+<div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">must-be-non-negative</span><span class="w"> </span><span class="p">(</span><span class="nb">&gt;=/c</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">racket/contract</span></code> similarly
