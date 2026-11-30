@@ -251,7 +251,7 @@ We can define this using contracts like this --
 
 .. code:: racket
 
-   (require racket/contracts)
+   (require racket/contract)
 
    (define/contract (play-number-guessing-game max-number)
       (-> (and/c integer? (>/c 1)) void?)
@@ -639,3 +639,69 @@ covered above.
    error message, just knowing that "something was expected to be a real value"
    would be nearly useless to a programmer. So Racket's contract package goes
    some more distance to be helpful.
+
+**Where** should you place contracts?
+-------------------------------------
+
+Now that you know how to define contracts, what are all the entities for which you
+should define contracts? 
+
+One possible answer to this question is "every abstraction" and that would not be
+incorrect, since all real abstractions have limited applicability and it is useful
+to capture their limitations in contracts. 
+
+So let's ask a different question - **where** are contracts most useful to place?
+
+This has an interesting answer -- wherever a contract violation is likely to help
+us figure out the source of an error in our code that uses an abstraction.
+
+When something goes wrong, we need to know which abstraction had its contract
+violated. An abstraction we're using likely belongs to a "module" (usually just
+a plain .rkt file) in a "package". How did we come to learn about the
+abstraction? We probably read the documentation that came along with the
+package. And what abstractions would a package bother to document? Would it
+bother to document an internal utility definition needed only within a module?
+Likely not. Therefore it is most useful for a module to declare contracts on
+the abstractions it makes visible to external module users (i.e. programmers). 
+For the module's own authors, having contracts on the internal definitions
+is useful to debug their own code, but since someone using a module is not
+going to be looking into these internal definitions, those contracts are not
+so useful to them.
+
+So from the perspective of someone else who's likely to be using your code, you
+must *definitely* declare contracts for the abstractions "provided" by your
+modules as it will help those using your modules to learn about the constraints
+under which your abstractions apply and to debug their assumptions when they
+happen to be incorrectly assumed. 
+
+.. note:: The words provided by a module constitutes the "module boundary"
+   where code outside the module interacts with code inside the module.
+   We therefore say "declare contracts at module boundaries" to imply
+   that contracts are expected by programmers on words provided by
+   modules to the external world.
+
+Should you also declare contracts on module-internal definitions -- i.e. the
+definitions that are visible to and used only by your module code? In general,
+for a well constructed module, if the contracts at its boundaries hold, then
+all the constraints under which its internal definitions operate are expected
+to be dealt with explicitly **without** any contract failures!! 
+
+To understand why we would say that, imagine someone using your code
+gets an error message by Racket saying --
+
+.. code::
+   Contract violation in the fifth argument to``frobnigator``.
+   Expected: (struct munge ..)
+   Got: (struct pinball-machine ..)
+
+where none of those words occur anywhere in the documentation. This won't make
+any sense to the module's user and won't help them figure out where their
+problem is. Moreover, it really points to a problem **within** the module --
+i.e. a bug in the module because once the contracts at the module boundary are
+met, the programmer won't expect any further violations within the module
+because they have no handle over that.
+
+So if at all you do place contracts on internal definitions within a module,
+they **MUST NEVER FAIL**!
+
+
