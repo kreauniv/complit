@@ -293,7 +293,7 @@ of a 2D point from the origin using Pythagorus’ theorem.</p>
 <span class="w">   </span><span class="p">(</span><span class="nb">sqrt</span><span class="w"> </span><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="p">(</span><span class="nb">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">*</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">y</span><span class="p">))))</span>
 </pre></div>
 </div>
-<p>Now, it looks like <cite>distance-2d</cite> is innocent enough that it doesn’t look like an invalid
+<p>Now, it looks like <code class="docutils literal notranslate"><span class="pre">distance-2d</span></code> is innocent enough that it doesn’t look like an invalid
 definition. Nevertheless, we can use it in invalid ways. For example, –</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">distance-2d</span><span class="w"> </span><span class="n">2+3im</span><span class="w"> </span><span class="n">3+2im</span><span class="p">)</span><span class="w"> </span><span class="c1">; The concept is meaningless for complex numbers.</span>
 <span class="p">(</span><span class="n">distance-2d</span><span class="w"> </span><span class="s2">&quot;monkey&quot;</span><span class="w"> </span><span class="s2">&quot;giraffe&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">; The concept is even more meaningless for strings.</span>
@@ -301,13 +301,13 @@ definition. Nevertheless, we can use it in invalid ways. For example, –</p>
 <span class="p">(</span><span class="n">distance-2d</span><span class="w"> </span><span class="p">(</span><span class="nb">list</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">list</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="c1">; ... and lists too.</span>
 </pre></div>
 </div>
-<p>As you can see, the list of cases where an application of <cite>distance-2d</cite> is meaningless
+<p>As you can see, the list of cases where an application of <code class="docutils literal notranslate"><span class="pre">distance-2d</span></code> is meaningless
 is likely longer than the list of cases in which it is meaningful. It would therefore
-be of help to the one who intends to use <cite>distance-2d</cite> to be told what are the correct
+be of help to the one who intends to use <code class="docutils literal notranslate"><span class="pre">distance-2d</span></code> to be told what are the correct
 circumstances for its use.</p>
-<p>In this case, we expect both the arguments <cite>x</cite> and <cite>y</cite> to be real numbers as the concept
-of <cite>distance-2d</cite> is not defined for any other kinds of arguments. If these conditions are met,
-then <cite>distance-2d</cite> guarantees a positive real number as a result. Let’s express these without
+<p>In this case, we expect both the arguments <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> to be real numbers as the concept
+of <code class="docutils literal notranslate"><span class="pre">distance-2d</span></code> is not defined for any other kinds of arguments. If these conditions are met,
+then <cite>distance-2d`</cite> guarantees a positive real number as a result. Let’s express these without
 using the contract mechanism first.</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">distance-2d</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="nb">not</span><span class="w"> </span><span class="p">(</span><span class="nb">real?</span><span class="w"> </span><span class="n">x</span><span class="p">))</span>
@@ -325,7 +325,7 @@ using the contract mechanism first.</p>
 <p>So the first principle we’re taking on here is that an abstraction produces an
 <cite>error</cite> when used under conditions in which it does not have any meaning.</p>
 <p>Now that’s quite an eye full to read, but now more faithfully captures the
-constraints under which <cite>distance-2d</cite> is meaningful.</p>
+constraints under which <code class="docutils literal notranslate"><span class="pre">distance-2d</span></code> is meaningful.</p>
 <p>How can we make this more readable so that this condition is evident by just
 looking at the code?</p>
 <p>We see a lot of repetition there we can abstract out. For example, the patterns
@@ -349,15 +349,15 @@ to help make that clear –</p>
 <span class="w">   </span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The <cite>(must-be-real x)</cite> and such expressions do not clearly contribute to computing the
-result of <cite>distance-2d</cite> but only serve to gate the actual central computation step
-that requires these conditions to be met. Here, <cite>must-be-real</cite> will fail if its argument
+<p>The <code class="docutils literal notranslate"><span class="pre">(must-be-real</span> <span class="pre">x)</span></code> and such expressions do not clearly contribute to computing the
+result of <code class="docutils literal notranslate"><span class="pre">distance-2d</span></code> but only serve to gate the actual central computation step
+that requires these conditions to be met. Here, <code class="docutils literal notranslate"><span class="pre">must-be-real</span></code> will fail if its argument
 is not a real number. Otherwise it has no impact. Let’s call such a procedure a “guard”
 for now.</p>
 <p>Now let’s perform a “beta abstraction” (a.k.a. <a class="reference internal" href="generalizations.html"><span class="doc">Generalizations</span></a>) step on the
-<cite>x</cite> and <cite>y</cite> sub-expressions, over the <cite>(sqrt …)</cite> expression. This transforms
-<cite>(sqrt (+ (* x x) (* y y)))</cite> into <cite>((lambda (xa ya) (sqrt (+ (* xa xa) (* ya ya)))) x y)</cite>
-(using <cite>xa</cite> and <cite>ya</cite> to visually distinguish them from <cite>x</cite> and <cite>y</cite>). This gives us</p>
+<code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> sub-expressions, over the <code class="docutils literal notranslate"><span class="pre">(sqrt</span> <span class="pre">...)</span></code> expression. This transforms
+<code class="docutils literal notranslate"><span class="pre">(sqrt</span> <span class="pre">(+</span> <span class="pre">(*</span> <span class="pre">x</span> <span class="pre">x)</span> <span class="pre">(*</span> <span class="pre">y</span> <span class="pre">y)))</span></code> into <code class="docutils literal notranslate"><span class="pre">((lambda</span> <span class="pre">(xa</span> <span class="pre">ya)</span> <span class="pre">(sqrt</span> <span class="pre">(+</span> <span class="pre">(*</span> <span class="pre">xa</span> <span class="pre">xa)</span> <span class="pre">(*</span> <span class="pre">ya</span> <span class="pre">ya))))</span> <span class="pre">x</span> <span class="pre">y)</span></code>
+(using <code class="docutils literal notranslate"><span class="pre">xa</span></code> and <code class="docutils literal notranslate"><span class="pre">ya</span></code> to visually distinguish them from <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>). This gives us</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">distance-2d</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
@@ -367,8 +367,8 @@ for now.</p>
 <span class="w">   </span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Now notice that the <cite>(lambda …)</cite> sub-expression is completely independent of the context
-introduced by <cite>distance-2d</cite> – that in which the arguments <cite>x</cite> and <cite>y</cite> take on meaning.
+<p>Now notice that the <code class="docutils literal notranslate"><span class="pre">(lambda</span> <span class="pre">...)</span></code> sub-expression is completely independent of the context
+introduced by <code class="docutils literal notranslate"><span class="pre">distance-2d</span></code> – that in which the arguments <cite>x</cite> and <cite>y</cite> take on meaning.
 We can therefore abstract the whole body of the definition over this <cite>(lambda …)</cite>
 sub-expression.</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">distance-2d</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
@@ -382,8 +382,8 @@ sub-expression.</p>
 <span class="w">   </span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">xa</span><span class="w"> </span><span class="n">ya</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">sqrt</span><span class="w"> </span><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="p">(</span><span class="nb">*</span><span class="w"> </span><span class="n">xa</span><span class="w"> </span><span class="n">xa</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">*</span><span class="w"> </span><span class="n">ya</span><span class="w"> </span><span class="n">ya</span><span class="p">))))))</span>
 </pre></div>
 </div>
-<p>We can now see clearly that <cite>(lambda (xa ya) (sqrt (+ (* xa xa) (* ya ya))))</cite>
-is the core meaning of <cite>distance-2d</cite> and the other lambda is defining the
+<p>We can now see clearly that <code class="docutils literal notranslate"><span class="pre">(lambda</span> <span class="pre">(xa</span> <span class="pre">ya)</span> <span class="pre">(sqrt</span> <span class="pre">(+</span> <span class="pre">(*</span> <span class="pre">xa</span> <span class="pre">xa)</span> <span class="pre">(*</span> <span class="pre">ya</span> <span class="pre">ya))))</span></code>
+is the core meaning of <code class="docutils literal notranslate"><span class="pre">distance-2d</span></code> and the other lambda is defining the
 conditions under which this core meaning is valid. Let’s call out this
 lambda for clarity –</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">calculation</span><span class="p">)</span>
@@ -395,7 +395,7 @@ lambda for clarity –</p>
 <span class="w">      </span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>But we now see that this doesn’t stand alone and depends on what <cite>x</cite> and <cite>y</cite>
+<p>But we now see that this doesn’t stand alone and depends on what <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>
 mean. So we can further turn them into argument as well.</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">calculation</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
@@ -406,21 +406,21 @@ mean. So we can further turn them into argument as well.</p>
 <span class="w">   </span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>We also see that the <cite>(must-be-real result)</cite> and <cite>(must-be-positive result)</cite>
+<p>We also see that the <code class="docutils literal notranslate"><span class="pre">(must-be-real</span> <span class="pre">result)</span></code> and <code class="docutils literal notranslate"><span class="pre">(must-be-positive</span> <span class="pre">result)</span></code>
 are both making “assertions” about a single value. Our starting point is the
 sub-expression below –</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
 <span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Abstracting over the common <cite>result</cite> gets us –</p>
+<p>Abstracting over the common <code class="docutils literal notranslate"><span class="pre">result</span></code> gets us –</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">((</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">val</span><span class="p">))</span>
 <span class="w"> </span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Now the <cite>(lambda …)</cite> there is independent of <cite>result</cite>. So let’s write down
+<p>Now the <code class="docutils literal notranslate"><span class="pre">(lambda</span> <span class="pre">...)</span></code> there is independent of <code class="docutils literal notranslate"><span class="pre">result</span></code>. So let’s write down
 just the abstract part for clarity –</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
@@ -434,7 +434,7 @@ just the abstract part for clarity –</p>
 <span class="w">      </span><span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">val</span><span class="p">)))</span>
 </pre></div>
 </div>
-<p>If we then abstract over <cite>must-be-real</cite> and <cite>must-be-positive</cite>, we get -</p>
+<p>If we then abstract over <code class="docutils literal notranslate"><span class="pre">must-be-real</span></code> and <code class="docutils literal notranslate"><span class="pre">must-be-positive</span></code>, we get -</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">must-be-real-and-positive</span>
 <span class="w">   </span><span class="p">((</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">condition1</span><span class="w"> </span><span class="n">condition2</span><span class="p">)</span>
 <span class="w">       </span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
@@ -444,7 +444,7 @@ just the abstract part for clarity –</p>
 <span class="w">    </span><span class="n">must-be-positive</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>Now let’s focus on the outer <cite>(lambda …)</cite> expression just like we did with earlier
+<p>Now let’s focus on the outer <code class="docutils literal notranslate"><span class="pre">(lambda</span> <span class="pre">...)</span></code> expression just like we did with earlier
 with the result of our abstraction step -</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">condition1</span><span class="w"> </span><span class="n">condition2</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
@@ -452,19 +452,19 @@ with the result of our abstraction step -</p>
 <span class="w">      </span><span class="p">(</span><span class="n">condition2</span><span class="w"> </span><span class="n">val</span><span class="p">)))</span>
 </pre></div>
 </div>
-<p>How do we <strong>read</strong> this? If <cite>condition1</cite> and <cite>condition2</cite> are “guards”, then this
-<cite>lambda</cite> takes two such guards and produces a combined guard that ensures both
-the guards’ conditions are met – i.e. that both <cite>condition1</cite> <strong>and</strong> <cite>condition2</cite> are met.
+<p>How do we <strong>read</strong> this? If <code class="docutils literal notranslate"><span class="pre">condition1</span></code> and <code class="docutils literal notranslate"><span class="pre">condition2</span></code> are “guards”, then this
+<code class="docutils literal notranslate"><span class="pre">lambda</span></code> takes two such guards and produces a combined guard that ensures both
+the guards’ conditions are met – i.e. that both <code class="docutils literal notranslate"><span class="pre">condition1</span></code> <strong>and</strong> <code class="docutils literal notranslate"><span class="pre">condition2</span></code> are met.
 And since it is independent of the specific guards and of the specific value, it is a
-reusable piece of construction we might call <cite>and-guard</cite> (for now), taking our cue from
-“<cite>condition1</cite> <strong>and</strong> <cite>condition2</cite>”.</p>
+reusable piece of construction we might call <code class="docutils literal notranslate"><span class="pre">and-guard</span></code> (for now), taking our cue from
+“<code class="docutils literal notranslate"><span class="pre">condition1</span></code> <strong>and</strong> <code class="docutils literal notranslate"><span class="pre">condition2</span></code>”.</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">and-guard</span><span class="w"> </span><span class="n">guard1</span><span class="w"> </span><span class="n">guard2</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 <span class="w">      </span><span class="p">(</span><span class="n">guard1</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
 <span class="w">      </span><span class="p">(</span><span class="n">guard2</span><span class="w"> </span><span class="n">val</span><span class="p">)))</span>
 </pre></div>
 </div>
-<p>So now we can rewrite our original <cite>distance-2d</cite> definition’s constraints can be written as –</p>
+<p>So now we can rewrite our original <code class="docutils literal notranslate"><span class="pre">distance-2d</span></code> definition’s constraints can be written as –</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">calculation</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
 <span class="w">      </span><span class="c1">; Pre-conditions</span>
@@ -486,9 +486,9 @@ this is the contract for the distance calculation.</p>
 </section>
 <section id="racket-s-contract-words">
 <h2>Racket’s contract words<a class="headerlink" href="#racket-s-contract-words" title="Link to this heading">¶</a></h2>
-<p>The <cite>racket/contract</cite> package provides convenient words to express such a contract of an
-abstraction like <cite>distance-2d</cite>. Using this, the contract for the calculation can be expressed
-more easily using <cite>define/contract</cite> (to be read as “define with contract”) –</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">racket/contract</span></code> package provides convenient words to express such a contract of an
+abstraction like <code class="docutils literal notranslate"><span class="pre">distance-2d</span></code>. Using this, the contract for the calculation can be expressed
+more easily using <code class="docutils literal notranslate"><span class="pre">define/contract</span></code> (to be read as “define with contract”) –</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">require</span><span class="w"> </span><span class="n">racket/contract</span><span class="p">)</span>
 
 <span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="nb">positive?</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span>
@@ -498,10 +498,10 @@ more easily using <cite>define/contract</cite> (to be read as “define with con
 <span class="w">   </span><span class="p">(</span><span class="nb">sqrt</span><span class="w"> </span><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="p">(</span><span class="nb">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">*</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">y</span><span class="p">))))</span>
 </pre></div>
 </div>
-<p>The <cite>define/contract</cite> is pretty much the same as the ordinary <cite>define</cite>,
+<p>The <code class="docutils literal notranslate"><span class="pre">define/contract</span></code> is pretty much the same as the ordinary <code class="docutils literal notranslate"><span class="pre">define</span></code>,
 except for the first term immediately following the argument declaration.</p>
-<p>Here, the term immediately after <cite>(distance-2d x y)</cite> describes the contract
-of <cite>distance-2d</cite>. The <cite>-&gt;</cite> provides one guard condition for each of the arguments
+<p>Here, the term immediately after <code class="docutils literal notranslate"><span class="pre">(distance-2d</span> <span class="pre">x</span> <span class="pre">y)</span></code> describes the contract
+of <code class="docutils literal notranslate"><span class="pre">distance-2d</span></code>. The <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code> provides one guard condition for each of the arguments
 to the abstraction, and the final guard condition describes what the result
 of the computation is expected to satisfy.</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">-&gt;</span><span class="w"> </span><span class="nb">real?</span><span class="w"> </span><span class="c1">; Says first argument `x` must be a real number.</span>
@@ -516,19 +516,19 @@ of the computation is expected to satisfy.</p>
 </section>
 <section id="kinds-of-contracts">
 <h2>Kinds of contracts<a class="headerlink" href="#kinds-of-contracts" title="Link to this heading">¶</a></h2>
-<p>We saw simple guards like <cite>must-be-real</cite> and also compound guards like <cite>and-guard</cite>
-and finally <cite>-&gt;</cite>. <cite>must-be-real</cite> is a guard in its own right. <cite>and-guard</cite>
+<p>We saw simple guards like <code class="docutils literal notranslate"><span class="pre">must-be-real</span></code> and also compound guards like <code class="docutils literal notranslate"><span class="pre">and-guard</span></code>
+and finally <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code>. <code class="docutils literal notranslate"><span class="pre">must-be-real</span></code> is a guard in its own right. <code class="docutils literal notranslate"><span class="pre">and-guard</span></code>
 needs two guards to make a guard, but at the end of the day is a way to construct
-an ordinary guard just like <cite>must-be-real</cite>. However, <cite>-&gt;</cite> is a little different.
+an ordinary guard just like <cite>must-be-real</cite>. However, <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code> is a little different.
 It combines guards for arguments and a guard for the result of a computation to
 “chaperone” the computation around with the checks so that whenever we use
-<cite>distance-2d</cite>, the checks will be applied and we’ll be informed if they fail to
+<code class="docutils literal notranslate"><span class="pre">distance-2d</span></code>, the checks will be applied and we’ll be informed if they fail to
 hold.</p>
-<p>Hence Racket refers to contracts like <cite>real?</cite> and <cite>positive?</cite> as “flat contracts”
+<p>Hence Racket refers to contracts like <code class="docutils literal notranslate"><span class="pre">real?</span></code> and <code class="docutils literal notranslate"><span class="pre">positive?</span></code> as “flat contracts”
 and those like <cite>-&gt;</cite> as “chaperone contracts”. And yes, Racket lets you use an
 ordinary predicate as a contract in these expressions. Such predicates will be
 automatically turned into guards for our convenience.</p>
-<p><cite>and/c</cite> is therefore a “flat contract maker”. In the <cite>racket/contract</cite> package,
+<p><cite>and/c</cite> is therefore a “flat contract maker”. In the <code class="docutils literal notranslate"><span class="pre">racket/contract</span></code> package,
 contract words often end in <cite>/c</cite> to indicate that they’re contracts, so that
 the ordinary <cite>and</cite> which works on boolean values is distinguished from <cite>and/c</cite>.</p>
 <p>More importantly, you also now see how you could’ve worked out a reusable
@@ -550,12 +550,13 @@ more general idea -</p>
 <span class="w">      </span><span class="p">(</span><span class="nb">error</span><span class="w"> </span><span class="s2">&quot;Expected to be at least the given minimum.&quot;</span><span class="p">)))</span>
 </pre></div>
 </div>
-<p>This is basically what racket provides as <cite>(&gt;=/c minimum)</cite> to express the same
+<p>This is basically what racket provides as <code class="docutils literal notranslate"><span class="pre">(&gt;=/c</span> <span class="pre">minimum)</span></code> to express the same
 idea.</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">must-be-positive</span><span class="w"> </span><span class="p">(</span><span class="nb">&gt;=/c</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>You can refer to the documentation of the <cite>racket/contract</cite> package for more
+<p><code class="docutils literal notranslate"><span class="pre">racket/contract</span></code> similarly
+You can refer to the documentation of the <cite>racket/contract</cite> package for more
 useful contract constructors, but the essence of what you need to know is
 covered above.</p>
 <div class="admonition note">
