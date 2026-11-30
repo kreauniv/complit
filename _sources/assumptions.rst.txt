@@ -360,7 +360,7 @@ to help make that clear --
 
    (define (must-be-non-negative val)
       (when (< val 0.0)
-         (error "Expected a positive value.")))
+         (error "Expected a non-negative value.")))
 
    (define (distance-2d x y)
       (must-be-real x)
@@ -601,7 +601,7 @@ We defined ``must-be-non-negative`` like this --
    (define must-be-non-negative
       (lambda (val)
          (when (< val 0.0)
-            (error "Expected a positive value."))))
+            (error "Expected a non-negative value."))))
 
 The `0.0` in there is awfully specific. If we abstract over it, we get the
 more general idea -

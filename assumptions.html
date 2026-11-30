@@ -338,7 +338,7 @@ to help make that clear –</p>
 
 <span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">must-be-non-negative</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="nb">&lt;</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span>
-<span class="w">      </span><span class="p">(</span><span class="nb">error</span><span class="w"> </span><span class="s2">&quot;Expected a positive value.&quot;</span><span class="p">)))</span>
+<span class="w">      </span><span class="p">(</span><span class="nb">error</span><span class="w"> </span><span class="s2">&quot;Expected a non-negative value.&quot;</span><span class="p">)))</span>
 
 <span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">distance-2d</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
@@ -541,7 +541,7 @@ applicable … just using beta abstraction!</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">must-be-non-negative</span>
 <span class="w">   </span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 <span class="w">      </span><span class="p">(</span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="nb">&lt;</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span>
-<span class="w">         </span><span class="p">(</span><span class="nb">error</span><span class="w"> </span><span class="s2">&quot;Expected a positive value.&quot;</span><span class="p">))))</span>
+<span class="w">         </span><span class="p">(</span><span class="nb">error</span><span class="w"> </span><span class="s2">&quot;Expected a non-negative value.&quot;</span><span class="p">))))</span>
 </pre></div>
 </div>
 <p>The <cite>0.0</cite> in there is awfully specific. If we abstract over it, we get the
