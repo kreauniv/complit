@@ -354,7 +354,7 @@ result of <cite>distance-2d</cite> but only serve to gate the actual central com
 that requires these conditions to be met. Here, <cite>must-be-real</cite> will fail if its argument
 is not a real number. Otherwise it has no impact. Let’s call such a procedure a “guard”
 for now.</p>
-<p>Now let’s perform a “beta abstraction” (a.k.a. <span class="xref std std-doc">generalization</span>) step on the
+<p>Now let’s perform a “beta abstraction” (a.k.a. <a class="reference internal" href="generalizations.html"><span class="doc">Generalizations</span></a>) step on the
 <cite>x</cite> and <cite>y</cite> sub-expressions, over the <cite>(sqrt …)</cite> expression. This transforms
 <cite>(sqrt (+ (* x x) (* y y)))</cite> into <cite>((lambda (xa ya) (sqrt (+ (* xa xa) (* ya ya)))) x y)</cite>
 (using <cite>xa</cite> and <cite>ya</cite> to visually distinguish them from <cite>x</cite> and <cite>y</cite>). This gives us</p>

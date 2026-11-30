@@ -376,7 +376,7 @@ that requires these conditions to be met. Here, `must-be-real` will fail if its 
 is not a real number. Otherwise it has no impact. Let's call such a procedure a "guard"
 for now.
 
-Now let's perform a "beta abstraction" (a.k.a. :doc:`generalization`) step on the
+Now let's perform a "beta abstraction" (a.k.a. :doc:`generalizations`) step on the
 `x` and `y` sub-expressions, over the `(sqrt ...)` expression. This transforms
 `(sqrt (+ (* x x) (* y y)))` into `((lambda (xa ya) (sqrt (+ (* xa xa) (* ya ya)))) x y)`
 (using `xa` and `ya` to visually distinguish them from `x` and `y`). This gives us
