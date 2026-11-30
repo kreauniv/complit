@@ -285,8 +285,8 @@ course.</p>
 </aside>
 </aside>
 </section>
-<section id="a-simple-example-to-start-with">
-<h2>A simple example to start with<a class="headerlink" href="#a-simple-example-to-start-with" title="Link to this heading">¶</a></h2>
+<section id="understanding-contracts-through-construction">
+<h2>Understanding contracts through construction<a class="headerlink" href="#understanding-contracts-through-construction" title="Link to this heading">¶</a></h2>
 <p>Let’s take a function that ought to be familiar by now – calculating the squared distance
 of a 2D point from the origin using Pythagorus’ theorem.</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">distance-2d</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
@@ -455,8 +455,9 @@ with the result of our abstraction step -</p>
 <p>How do we <strong>read</strong> this? If <cite>condition1</cite> and <cite>condition2</cite> are “guards”, then this
 <cite>lambda</cite> takes two such guards and produces a combined guard that ensures both
 the guards’ conditions are met – i.e. that both <cite>condition1</cite> <strong>and</strong> <cite>condition2</cite> are met.
-And since it independent of the specific guards and of the specific value, it is a
-reusable piece of construction we might call <cite>and-guard</cite> (for now).</p>
+And since it is independent of the specific guards and of the specific value, it is a
+reusable piece of construction we might call <cite>and-guard</cite> (for now), taking our cue from
+“<cite>condition1</cite> <strong>and</strong> <cite>condition2</cite>”.</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">and-guard</span><span class="w"> </span><span class="n">guard1</span><span class="w"> </span><span class="n">guard2</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
 <span class="w">      </span><span class="p">(</span><span class="n">guard1</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
@@ -464,21 +465,27 @@ reusable piece of construction we might call <cite>and-guard</cite> (for now).</
 </pre></div>
 </div>
 <p>So now we can rewrite our original <cite>distance-2d</cite> definition’s constraints can be written as –</p>
-<div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">calculation</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
-<span class="w">   </span><span class="c1">; Pre-conditions</span>
-<span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
-<span class="w">   </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
-<span class="w">   </span><span class="c1">; Calculation</span>
-<span class="w">   </span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">(</span><span class="n">calculation</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">))</span>
-<span class="w">   </span><span class="c1">; Post-condition</span>
-<span class="w">   </span><span class="p">((</span><span class="n">and-guard</span><span class="w"> </span><span class="n">must-be-real</span><span class="w"> </span><span class="n">must-be-positive</span><span class="p">)</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
-<span class="w">   </span><span class="n">result</span><span class="p">)</span>
+<div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">calculation</span><span class="p">)</span>
+<span class="w">   </span><span class="p">(</span><span class="k">lambda</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="w">      </span><span class="c1">; Pre-conditions</span>
+<span class="w">      </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+<span class="w">      </span><span class="p">(</span><span class="n">must-be-real</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="w">      </span><span class="c1">; Calculation</span>
+<span class="w">      </span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">(</span><span class="n">calculation</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">))</span>
+<span class="w">      </span><span class="c1">; Post-condition</span>
+<span class="w">      </span><span class="p">((</span><span class="n">and-guard</span><span class="w"> </span><span class="n">must-be-real</span><span class="w"> </span><span class="n">must-be-positive</span><span class="p">)</span><span class="w"> </span><span class="n">result</span><span class="p">)</span>
+<span class="w">      </span><span class="n">result</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>Since this procedure defines the conditions that <cite>x</cite> and <cite>y</cite> must satisfy
-for <cite>calculation</cite> to be meaningful, and the makes explicit what the calculation
-is expected to guarantee when its arguments’ conditions are met, we call this
-a “contract” for <cite>distance-2d</cite>.</p>
+<p>How do we <strong>read</strong> this construct? Its argument is expected to be a plain (i.e.
+unguarded) “calculation” to be performed, and its turns this calculation into a
+guarded version which takes the same number of arguments and produces the same
+result as the calculation, but adds guards for the arguments and the result
+along the way! This is, in essence, a “function contract” and in this case,
+this is the contract for the distance calculation.</p>
+</section>
+<section id="racket-s-contract-words">
+<h2>Racket’s contract words<a class="headerlink" href="#racket-s-contract-words" title="Link to this heading">¶</a></h2>
 <p>The <cite>racket/contract</cite> package provides convenient words to express such a contract of an
 abstraction like <cite>distance-2d</cite>. Using this, the contract for the calculation can be expressed
 more easily using <cite>define/contract</cite> (to be read as “define with contract”) –</p>
@@ -530,7 +537,7 @@ applicable … just using beta abstraction!</p>
 </section>
 <section id="a-few-more-useful-contracts">
 <h2>A few more useful contracts<a class="headerlink" href="#a-few-more-useful-contracts" title="Link to this heading">¶</a></h2>
-<p>We define <cite>must-be-positive</cite> like this –</p>
+<p>We defined <cite>must-be-positive</cite> like this –</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="p">(</span><span class="n">must-be-positive</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
 <span class="w">   </span><span class="p">(</span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="nb">&lt;</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span>
 <span class="w">      </span><span class="p">(</span><span class="nb">error</span><span class="w"> </span><span class="s2">&quot;Expected a positive value.&quot;</span><span class="p">)))</span>
@@ -543,17 +550,23 @@ more general idea -</p>
 <span class="w">      </span><span class="p">(</span><span class="nb">error</span><span class="w"> </span><span class="s2">&quot;Expected to be at least the given minimum.&quot;</span><span class="p">)))</span>
 </pre></div>
 </div>
-<p>Racket provides <cite>(&gt;=/c minimum)</cite> to express the same idea.</p>
+<p>This is basically what racket provides as <cite>(&gt;=/c minimum)</cite> to express the same
+idea.</p>
 <div class="highlight-racket notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">define</span><span class="w"> </span><span class="n">must-be-positive</span><span class="w"> </span><span class="p">(</span><span class="nb">&gt;=/c</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>You can refer to the documentation of the <cite>racket/contract</cite> package for more
-useful contract constructors. Note that Racket’s package is more sophisticated
-than what we described here and also provides mechanisms to customize the
-error message that gets displayed when a contract failure occurs. After all,
-without an appropriate error message, just knowing that “something was expected
-to be a real value” would be nearly useless to a programmer. So Racket’s
-contract package goes some more distance to be helpful.</p>
+useful contract constructors, but the essence of what you need to know is
+covered above.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Racket’s package is more sophisticated than what we described here
+and also provides mechanisms to customize the error message that gets
+displayed when a contract failure occurs. After all, without an appropriate
+error message, just knowing that “something was expected to be a real value”
+would be nearly useless to a programmer. So Racket’s contract package goes
+some more distance to be helpful.</p>
+</div>
 </section>
 </section>
 
@@ -597,7 +610,8 @@ contract package goes some more distance to be helpful.</p>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Assumptions and implications</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#contracts">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#writing-definitions-with-contracts">Writing definitions with contracts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#a-simple-example-to-start-with">A simple example to start with</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#understanding-contracts-through-construction">Understanding contracts through construction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#racket-s-contract-words">Racket’s contract words</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kinds-of-contracts">Kinds of contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#a-few-more-useful-contracts">A few more useful contracts</a></li>
 </ul>
