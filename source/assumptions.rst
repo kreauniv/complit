@@ -267,11 +267,13 @@ greater than 1" and the contract is equivalent to the predicate
 The reason ``->`` which looks like an "implication arrow" is used to declare
 the contract for a function/procedure is because it is in essence saying "if
 the assumptions for the arguments hold, then I grant that the implied result
-will honour the result contract". It is, of course, to the body of the
+will honour the result contract". It is, of course, up to the body of the
 definition to fully conform to the contract laid out. If it fails in some
 circumstance, the contract mechanism will call it out with an appropriate error
 message.
 
+We will pull aside the veil to look at what these words are and how we could've
+constructed these concepts ourselves.
 
 .. _Function contracts: https://docs.racket-lang.org/reference/function-contracts.html
 .. _Racket contracts: https://docs.racket-lang.org/reference/contracts.html
@@ -291,3 +293,327 @@ message.
    that's a subtlety we can gloss over given the introductory nature of this
    course.
 
+A simple example to start with
+------------------------------
+
+Let's take a function that ought to be familiar by now -- calculating the squared distance
+of a 2D point from the origin using Pythagorus' theorem.
+
+.. code:: racket
+
+   (define (distance-2d x y)
+      (sqrt (+ (* x x) (* y y))))
+
+Now, it looks like `distance-2d` is innocent enough that it doesn't look like an invalid
+definition. Nevertheless, we can use it in invalid ways. For example, --
+
+.. code:: racket
+
+   (distance-2d 2+3im 3+2im) ; The concept is meaningless for complex numbers.
+   (distance-2d "monkey" "giraffe") ; The concept is even more meaningless for strings.
+   (distance-2d 'x 'y) ; ... and just as meaningless with symbols.
+   (distance-2d (list 2 3) (list 3 2)) ; ... and lists too.
+
+As you can see, the list of cases where an application of `distance-2d` is meaningless
+is likely longer than the list of cases in which it is meaningful. It would therefore
+be of help to the one who intends to use `distance-2d` to be told what are the correct
+circumstances for its use.
+
+In this case, we expect both the arguments `x` and `y` to be real numbers as the concept
+of `distance-2d` is not defined for any other kinds of arguments. If these conditions are met,
+then `distance-2d` guarantees a positive real number as a result. Let's express these without
+using the contract mechanism first.
+
+.. code:: racket
+
+   (define (distance-2d x y)
+      (when (not (real? x))
+         (error "Expected a real number for x."))
+      (when (not (real? y))
+         (error "Expected a real number for y."))
+      (define result (sqrt (+ (* x x) (* y y))))
+      (when (not (real? result))
+         (error "Failed to produce a real result."))
+      (when (< result 0.0)
+         (error "Failed to produce a positive real result."))
+      result)
+
+So the first principle we're taking on here is that an abstraction produces an
+`error` when used under conditions in which it does not have any meaning.
+
+Now that's quite an eye full to read, but now more faithfully captures the
+constraints under which `distance-2d` is meaningful.
+
+How can we make this more readable so that this condition is evident by just
+looking at the code?
+
+We see a lot of repetition there we can abstract out. For example, the patterns
+of checking for a value being a real number are nearly the same. If we set
+aside the small differences in the error messages, we can define a new word
+to help make that clear --
+
+.. code:: racket
+
+   (define (must-be-real val)
+      (when (not (real? val))
+         (error "Expected a real value.")))
+
+   (define (must-be-positive val)
+      (when (< val 0.0)
+         (error "Expected a positive value.")))
+
+   (define (distance-2d x y)
+      (must-be-real x)
+      (must-be-real y)
+      (define result (sqrt (+ (* x x) (* y y))))
+      (must-be-real result)
+      (must-be-positive result)
+      result)
+
+The `(must-be-real x)` and such expressions do not clearly contribute to computing the
+result of `distance-2d` but only serve to gate the actual central computation step
+that requires these conditions to be met. Here, `must-be-real` will fail if its argument
+is not a real number. Otherwise it has no impact. Let's call such a procedure a "guard"
+for now.
+
+Now let's perform a "beta abstraction" (a.k.a. :doc:`generalization`) step on the
+`x` and `y` sub-expressions, over the `(sqrt ...)` expression. This transforms
+`(sqrt (+ (* x x) (* y y)))` into `((lambda (xa ya) (sqrt (+ (* xa xa) (* ya ya)))) x y)`
+(using `xa` and `ya` to visually distinguish them from `x` and `y`). This gives us
+
+.. code:: racket
+
+   (define (distance-2d x y)
+      (must-be-real x)
+      (must-be-real y)
+      (define result ((lambda (xa ya) (sqrt (+ (* xa xa) (* ya ya)))) x y))
+      (must-be-real result)
+      (must-be-positive result)
+      result)
+
+Now notice that the `(lambda ...)` sub-expression is completely independent of the context
+introduced by `distance-2d` -- that in which the arguments `x` and `y` take on meaning.
+We can therefore abstract the whole body of the definition over this `(lambda ...)`
+sub-expression.
+
+.. code:: racket
+
+   (define (distance-2d x y)
+      ((lambda (calculation)
+         (must-be-real x)
+         (must-be-real y)
+         (define result (calculation x y))
+         (must-be-real result)
+         (must-be-positive result)
+         result)
+      (lambda (xa ya) (sqrt (+ (* xa xa) (* ya ya))))))
+
+
+We can now see clearly that `(lambda (xa ya) (sqrt (+ (* xa xa) (* ya ya))))`
+is the core meaning of `distance-2d` and the other lambda is defining the
+conditions under which this core meaning is valid. Let's call out this
+lambda for clarity --
+
+.. code:: racket
+
+   (lambda (calculation)
+         (must-be-real x)
+         (must-be-real y)
+         (define result (calculation x y))
+         (must-be-real result)
+         (must-be-positive result)
+         result))
+
+But we now see that this doesn't stand alone and depends on what `x` and `y`
+mean. So we can further turn them into argument as well.
+
+.. code:: racket
+
+   (lambda (calculation x y)
+      (must-be-real x)
+      (must-be-real y)
+      (define result (calculation x y))
+      (must-be-real result)
+      (must-be-positive result)
+      result)
+
+We also see that the `(must-be-real result)` and `(must-be-positive result)`
+are both making "assertions" about a single value. Our starting point is the
+sub-expression below --
+
+.. code:: racket
+
+   (must-be-real result)
+   (must-be-positive result)
+
+Abstracting over the common `result` gets us --
+
+.. code:: racket
+
+   ((lambda (val)
+      (must-be-real val)
+      (must-be-positive val))
+    result)
+
+Now the `(lambda ...)` there is independent of `result`. So let's write down
+just the abstract part for clarity --
+
+.. code:: racket
+
+   (lambda (val)
+      (must-be-real val)
+      (must-be-positive val))
+
+The meaning of this abstraction is clear enough that we can name it quite easily --
+
+.. code:: racket
+
+   (define must-be-real-and-positive
+      (lambda (val)
+         (must-be-real val)
+         (must-be-positive val)))
+
+If we then abstract over `must-be-real` and `must-be-positive`, we get -
+
+.. code:: racket
+
+   (define must-be-real-and-positive
+      ((lambda (condition1 condition2)
+          (lambda (val)
+             (condition1 val)
+             (condition2 val)))
+       must-be-real
+       must-be-positive))
+
+Now let's focus on the outer `(lambda ...)` expression just like we did with earlier
+with the result of our abstraction step -
+
+.. code:: racket
+
+   (lambda (condition1 condition2)
+      (lambda (val)
+         (condition1 val)
+         (condition2 val)))
+
+How do we **read** this? If `condition1` and `condition2` are "guards", then this 
+`lambda` takes two such guards and produces a combined guard that ensures both
+the guards' conditions are met -- i.e. that both `condition1` **and** `condition2` are met.
+And since it independent of the specific guards and of the specific value, it is a
+reusable piece of construction we might call `and-guard` (for now).
+
+.. code:: racket
+
+   (define (and-guard guard1 guard2)
+      (lambda (val)
+         (guard1 val)
+         (guard2 val)))
+
+So now we can rewrite our original `distance-2d` definition's constraints can be written as --
+
+.. code:: racket
+
+   (lambda (calculation x y)
+      ; Pre-conditions
+      (must-be-real x)
+      (must-be-real y)
+      ; Calculation
+      (define result (calculation x y))
+      ; Post-condition
+      ((and-guard must-be-real must-be-positive) result)
+      result)
+
+Since this procedure defines the conditions that `x` and `y` must satisfy
+for `calculation` to be meaningful, and the makes explicit what the calculation
+is expected to guarantee when its arguments' conditions are met, we call this
+a "contract" for `distance-2d`.
+
+The `racket/contract` package provides convenient words to express such a contract of an
+abstraction like `distance-2d`. Using this, the contract for the calculation can be expressed
+more easily using `define/contract` (to be read as "define with contract") --
+
+.. code:: racket
+
+   (require racket/contract)
+
+   (define (positive? x) (> x 0.0))
+
+   (define/contract (distance-2d x y)
+      (-> real? real? (and/c real? positive?))
+      (sqrt (+ (* x x) (* y y))))
+
+The `define/contract` is pretty much the same as the ordinary `define`,
+except for the first term immediately following the argument declaration.
+
+Here, the term immediately after `(distance-2d x y)` describes the contract
+of `distance-2d`. The `->` provides one guard condition for each of the arguments
+to the abstraction, and the final guard condition describes what the result
+of the computation is expected to satisfy.
+
+.. code:: racket
+
+   (-> real? ; Says first argument `x` must be a real number.
+             ; This is our `guard1`.
+       real? ; Says second argument `y` must be a real number.
+             ; This is our `guard2`.
+       (and/c real? positive?) ; Says the result must be both real and positive. 
+                               ; This is our `(and-guard must-be-real must-be-positive)`
+   )
+
+Kinds of contracts
+------------------
+
+We saw simple guards like `must-be-real` and also compound guards like `and-guard`
+and finally `->`. `must-be-real` is a guard in its own right. `and-guard`
+needs two guards to make a guard, but at the end of the day is a way to construct
+an ordinary guard just like `must-be-real`. However, `->` is a little different.
+It combines guards for arguments and a guard for the result of a computation to
+"chaperone" the computation around with the checks so that whenever we use
+`distance-2d`, the checks will be applied and we'll be informed if they fail to
+hold.
+
+Hence Racket refers to contracts like `real?` and `positive?` as "flat contracts"
+and those like `->` as "chaperone contracts". And yes, Racket lets you use an
+ordinary predicate as a contract in these expressions. Such predicates will be
+automatically turned into guards for our convenience.
+
+`and/c` is therefore a "flat contract maker". In the `racket/contract` package,
+contract words often end in `/c` to indicate that they're contracts, so that
+the ordinary `and` which works on boolean values is distinguished from `and/c`.
+
+More importantly, you also now see how you could've worked out a reusable
+vocabulary to express these constraints under which an abstraction is
+applicable ... just using beta abstraction!
+
+A few more useful contracts
+---------------------------
+
+We define `must-be-positive` like this --
+
+.. code:: racket
+
+   (define (must-be-positive val)
+      (when (< val 0.0)
+         (error "Expected a positive value.")))
+
+The `0.0` in there is awfully specific. If we abstract over it, we get the
+more general idea -
+
+.. code:: racket
+
+   (define (must-be-at-least val minimum)
+      (when (< val minimum)
+         (error "Expected to be at least the given minimum.")))
+
+Racket provides `(>=/c minimum)` to express the same idea.
+
+.. code:: racket
+
+   (define must-be-positive (>=/c 0.0))
+
+You can refer to the documentation of the `racket/contract` package for more
+useful contract constructors. Note that Racket's package is more sophisticated
+than what we described here and also provides mechanisms to customize the
+error message that gets displayed when a contract failure occurs. After all,
+without an appropriate error message, just knowing that "something was expected
+to be a real value" would be nearly useless to a programmer. So Racket's
+contract package goes some more distance to be helpful.
