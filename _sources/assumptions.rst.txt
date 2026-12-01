@@ -309,7 +309,7 @@ definition. Nevertheless, we can use it in invalid ways. For example, --
 
 .. code:: racket
 
-   (distance-2d 2+3im 3+2im) ; The concept is meaningless for complex numbers.
+   (distance-2d 2+3i 3+2i) ; The concept is meaningless for complex numbers.
    (distance-2d "monkey" "giraffe") ; The concept is even more meaningless for strings.
    (distance-2d 'x 'y) ; ... and just as meaningless with symbols.
    (distance-2d (list 2 3) (list 3 2)) ; ... and lists too.
@@ -334,7 +334,7 @@ using the contract mechanism first.
       (define result (sqrt (+ (* x x) (* y y))))
       (when (not (real? result))
          (error "Failed to produce a real result."))
-      (when (< result 0.0)
+      (when (not (>= result 0.0))
          (error "Failed to produce a positive real result."))
       result)
 
@@ -359,7 +359,7 @@ to help make that clear --
          (error "Expected a real value.")))
 
    (define (must-be-non-negative val)
-      (when (< val 0.0)
+      (when (not (>= val 0.0))
          (error "Expected a non-negative value.")))
 
    (define (distance-2d x y)
@@ -600,7 +600,7 @@ We defined ``must-be-non-negative`` like this --
 
    (define must-be-non-negative
       (lambda (val)
-         (when (< val 0.0)
+         (when (not (>= val 0.0))
             (error "Expected a non-negative value."))))
 
 The `0.0` in there is awfully specific. If we abstract over it, we get the
@@ -610,7 +610,7 @@ more general idea -
 
    (define (must-be-at-least minimum)
       (lambda (val)
-         (when (< val minimum)
+         (when (not (>= val minimum))
             (error "Expected to be at least the given minimum."))))
 
    (define must-be-non-negative (must-be-at-least 0.0))
