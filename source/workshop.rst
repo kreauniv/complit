@@ -1,8 +1,27 @@
 Workshop
 ========
 
-Grounding activity
-------------------
+Grounding activity 1
+--------------------
+
+Make sense of this program -
+
+.. code:: racket
+
+   #lang racket
+   (require 2htdp/image)
+
+   (beside
+      (above (triangle 40 'solid 'red)
+             (rectangle 40 40 'solid 'brown))
+      (above (triangle 40 'solid 'red)
+             (overlay (rectangle 40 40 'outline 'black)
+                      (rectangle 40 40 'solid 'green)))
+      (above (triangle 40 'solid 'red)
+             (rectangle 40 40 'solid 'brown)))
+
+Grounding activity 2
+--------------------
 
 Make sense of this program -
 
