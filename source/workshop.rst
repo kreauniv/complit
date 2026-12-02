@@ -6,7 +6,8 @@ Grounding activity 1
 
 Make sense of this program -
 
-.. code:: racket
+.. code-block:: racket
+   :linenos:
 
    #lang racket
    (require 2htdp/image)
@@ -25,7 +26,8 @@ Grounding activity 2
 
 Make sense of this program -
 
-.. code:: racket
+.. code-block:: racket
+   :linenos:
 
    (define (run max-number)
       (displayln "Let's play a number guessing game.")
