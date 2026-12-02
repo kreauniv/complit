@@ -690,6 +690,7 @@ To understand why we would say that, imagine someone using your code
 gets an error message by Racket saying --
 
 .. code::
+
    Contract violation in the fifth argument to``frobnigator``.
    Expected: (struct munge ..)
    Got: (struct pinball-machine ..)

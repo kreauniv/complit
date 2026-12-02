@@ -621,6 +621,11 @@ all the constraints under which its internal definitions operate are expected
 to be dealt with explicitly <strong>without</strong> any contract failures!!</p>
 <p>To understand why we would say that, imagine someone using your code
 gets an error message by Racket saying –</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Contract violation in the fifth argument to``frobnigator``.
+Expected: (struct munge ..)
+Got: (struct pinball-machine ..)
+</pre></div>
+</div>
 <p>where none of those words occur anywhere in the documentation. This won’t make
 any sense to the module’s user and won’t help them figure out where their
 problem is. Moreover, it really points to a problem <strong>within</strong> the module –
