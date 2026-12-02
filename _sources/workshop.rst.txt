@@ -6,7 +6,7 @@ Grounding activity 1
 
 Make sense of this program -
 
-.. code:: racket
+.. code-block:: racket
    :linenos:
 
    #lang racket
@@ -26,7 +26,7 @@ Grounding activity 2
 
 Make sense of this program -
 
-.. code:: racket
+.. code-block:: racket
    :linenos:
 
    (define (run max-number)
