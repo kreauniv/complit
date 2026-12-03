@@ -45,11 +45,11 @@ Make sense of this program -
                          (loop (+ 1 attempts) (read)))))))
 
 
- Grounding activity 3 - Incremental Program Decomposition
- --------------------------------------------------------
+Grounding activity 3 - Incremental Program Decomposition
+--------------------------------------------------------
 
 
- .. code-block:: racket
+.. code-block:: racket
    :caption: Version 1
 
    (define (play-number-guessing-game max-number)
@@ -58,7 +58,7 @@ Make sense of this program -
        (play-turns-until-player-guesses-secret secret)))
 
 
- .. code-block:: racket
+.. code-block:: racket
    :caption: Version 2
 
    (define (play-number-guessing-game max-number)
@@ -67,10 +67,11 @@ Make sense of this program -
        (play-rounds-until (player-guesses secret)))
 
 
- .. code-block:: racket
+.. code-block:: racket
    :caption: Version 3
 
    (define (play-number-guessing-game max-number)
        (introduce-game max-number)
        (define secret (choose-secret-number max-number))
        (play-rounds-until player-guesses-secret secret))
+
