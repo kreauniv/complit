@@ -55,7 +55,7 @@ Grounding activity 3 - Incremental Program Decomposition
    (define (play-number-guessing-game max-number)
        (greet-player max-number max-attempts)
        (define secret (pick-secret max-number))
-       (play-turns-until-player-guesses-secret secret)))
+       (play-turns-until-player-guesses-secret secret))
 
 
 .. code-block:: racket
